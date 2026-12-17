@@ -92,7 +92,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 shadow-md no-print">
       {/* Live Status & Digital Clock Top Bar */}
-      <div className="bg-[#061326] text-slate-200 text-xs border-b border-white/10">
+      <div className="bg-[#162844] text-slate-200 text-xs border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-3">
             <span
@@ -125,7 +125,7 @@ export function Navbar() {
               onClick={toggleLanguage}
               aria-label={t.langAria}
               title={t.langAria}
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-orange-500 hover:bg-orange-600 text-white font-semibold transition"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#C84B16] hover:bg-[#A93D10] text-white font-semibold transition"
             >
               <Languages className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.langButton}</span>
@@ -248,7 +248,7 @@ export function Navbar() {
             </Link>
             <Link
               to="/send-documents"
-              className="px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition"
+              className="px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap bg-[#C84B16] hover:bg-[#A93D10] text-white shadow-sm transition"
             >
               {t.nav.submitDocs}
             </Link>

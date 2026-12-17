@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export function PageHeader({ badge, title, subtitle, showPrint = false }) {
   return (
-    <section className="bg-gradient-to-br from-[#061326] via-[#0B1F3A] to-[#132D52] text-white border-b border-white/10">
+    <section className="bg-[#162844] text-white border-b-4 border-[#C84B16]">
       <div className="max-w-7xl mx-auto px-4 py-12 md:py-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-3xl space-y-3">
           <div className="flex items-center gap-2 text-xs text-slate-300">

@@ -44,9 +44,9 @@ export function FloatingActions() {
             onClick={() => setChatOpen((prev) => !prev)}
             aria-label={chatOpen ? 'Close chat assistant' : 'Open chat assistant'}
             aria-expanded={chatOpen}
-            className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#0B1F3A] dark:bg-orange-500 hover:bg-orange-500 dark:hover:bg-orange-600 text-white font-semibold text-sm shadow-xl border border-white/15 transition"
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#162844] dark:bg-[#C84B16] hover:bg-[#C84B16] dark:hover:bg-[#A93D10] text-white font-semibold text-sm shadow-lg border border-white/15 transition"
           >
-            {chatOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5 text-orange-400 dark:text-white" />}
+            {chatOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5 text-amber-300 dark:text-white" />}
             <span>{chatOpen ? t.floating.closeBot : t.floating.chatBot}</span>
           </button>
 
@@ -55,7 +55,7 @@ export function FloatingActions() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="animate-pulse-ring inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-xl transition"
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#166534] hover:bg-[#14532D] text-white font-semibold text-sm shadow-lg transition"
           >
             <MessageCircle className="w-5 h-5" />
             <span className="hidden sm:inline">{t.floating.whatsappHelp}</span>

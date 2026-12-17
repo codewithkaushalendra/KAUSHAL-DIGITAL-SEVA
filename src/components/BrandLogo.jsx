@@ -3,7 +3,7 @@ export function BrandLogo({ size = 'md' }) {
 
   return (
     <div
-      className={`relative ${boxSize} rounded-xl bg-gradient-to-br from-[#061326] via-[#0B1F3A] to-[#173B6C] dark:from-[#0B1F3A] dark:to-[#1E467A] border border-orange-400/35 flex items-center justify-center shadow-md overflow-hidden shrink-0 transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:border-orange-400 group-hover:shadow-[0_0_22px_rgba(249,115,22,0.55)]`}
+      className={`relative ${boxSize} rounded-xl bg-[#162844] dark:bg-[#1D3354] border border-[#D95D24]/45 flex items-center justify-center shadow-sm overflow-hidden shrink-0 transition-all duration-300 ease-out group-hover:scale-105 group-hover:-rotate-2 group-hover:border-[#D95D24] group-hover:shadow-md`}
     >
       {/* Animated hover sheen */}
       <span

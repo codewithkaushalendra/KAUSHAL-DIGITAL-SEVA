@@ -3,11 +3,11 @@
 
 @layer base {
   :root {
-    --navy-950: #061326;
-    --navy-900: #0b1f3a;
-    --navy-800: #132d52;
-    --orange-500: #f97316;
-    --orange-600: #ea580c;
+    --navy-950: #111e33;
+    --navy-900: #162844;
+    --navy-800: #1f365c;
+    --orange-500: #c84b16;
+    --orange-600: #a93d10;
   }
 
   html {

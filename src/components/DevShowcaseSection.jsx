@@ -135,18 +135,8 @@ export function DevShowcaseSection({ compact = false }) {
   return (
     <section
       id="app-web-dev"
-      className="relative py-16 md:py-20 bg-gradient-to-br from-[#061326] via-[#0B1F3A] to-[#112A4B] text-white overflow-hidden"
+      className="relative py-16 md:py-20 bg-[#162844] text-white border-y border-[#263C5F]"
     >
-      {/* Subtle decorative glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-500/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-500/10 blur-3xl"
-      />
-
       <div className="relative max-w-7xl mx-auto px-4 space-y-14">
         {/* Top Highlighted Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
