@@ -2,14 +2,18 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BellRing,
+  Briefcase,
   CheckCircle2,
   Clock,
   FileUp,
+  Landmark,
   MapPin,
   MessageCircle,
   Phone,
+  Printer,
   ShieldCheck,
   Sparkles,
+  Wallet,
   Wifi,
 } from 'lucide-react';
 import { DevShowcaseSection } from '../components/DevShowcaseSection';
@@ -189,8 +193,80 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 4-CATEGORY SERVICE EXPLORER BAR */}
+      <section className="py-10 bg-white dark:bg-[#101E34] border-b border-[#E5E0D5] dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 space-y-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#162844] dark:text-white">
+              {t.categoriesBar.heading}
+            </h2>
+            <Link
+              to="/services"
+              className="text-xs sm:text-sm font-bold text-[#C84B16] hover:underline shrink-0"
+            >
+              {t.sections.browseAllBtn} ({services.length}) →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                cat: 'Government Services',
+                title: t.categoriesBar.govTitle,
+                desc: t.categoriesBar.govDesc,
+                icon: Landmark,
+              },
+              {
+                cat: 'Job & Education Services',
+                title: t.categoriesBar.jobTitle,
+                desc: t.categoriesBar.jobDesc,
+                icon: Briefcase,
+              },
+              {
+                cat: 'Printing & Document Services',
+                title: t.categoriesBar.printTitle,
+                desc: t.categoriesBar.printDesc,
+                icon: Printer,
+              },
+              {
+                cat: 'Banking & Digital Services',
+                title: t.categoriesBar.bankTitle,
+                desc: t.categoriesBar.bankDesc,
+                icon: Wallet,
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              const count = services.filter((s) => s.category === item.cat).length;
+              return (
+                <Link
+                  key={item.cat}
+                  to={`/services?category=${encodeURIComponent(item.cat)}`}
+                  className="group p-4 rounded-2xl bg-[#FAF8F4] dark:bg-[#13243B] border border-[#E5E0D5] dark:border-slate-700 hover:border-[#C84B16] transition flex items-start gap-3.5"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#FFF3EB] dark:bg-[#C84B16]/20 text-[#C84B16] flex items-center justify-center shrink-0 group-hover:bg-[#C84B16] group-hover:text-white transition-colors">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-bold text-sm text-[#162844] dark:text-white truncate">
+                        {item.title}
+                      </h3>
+                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 text-[#C84B16] border border-[#E5E0D5] dark:border-slate-700">
+                        {count}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#4B5563] dark:text-slate-300 mt-1 line-clamp-2">
+                      {item.desc}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* SHOP INTRODUCTION & OVERVIEW */}
-      <section className="py-14 bg-white dark:bg-[#0B1F3A] border-b border-slate-200 dark:border-slate-800">
+      <section className="py-14 bg-[#FAF8F4] dark:bg-[#0D1B2A] border-b border-[#E5E0D5] dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">

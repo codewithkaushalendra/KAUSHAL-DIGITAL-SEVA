@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { ServiceCard } from '../components/ServiceCard';
 import { useShop } from '../context/useShop';
@@ -8,8 +9,22 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function ServicesPage() {
   const { shopInfo, services } = useShop();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialCategory = searchParams.get('category');
   const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState(
+    SERVICE_CATEGORIES.includes(initialCategory) ? initialCategory : 'All'
+  );
+
+  const handleSelectCategory = (cat) => {
+    setSelectedCategory(cat);
+    if (cat === 'All') {
+      searchParams.delete('category');
+      setSearchParams(searchParams, { replace: true });
+    } else {
+      setSearchParams({ category: cat }, { replace: true });
+    }
+  };
 
   useDocumentMeta({
     title: `All Cyber Cafe Services | ${shopInfo.shopName}`,
@@ -73,11 +88,11 @@ export function ServicesPage() {
                     <button
                       key={cat}
                       type="button"
-                      onClick={() => setSelectedCategory(cat)}
+                      onClick={() => handleSelectCategory(cat)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
                         active
-                          ? 'bg-[#0B1F3A] dark:bg-orange-500 text-white shadow-sm'
-                          : 'bg-slate-100 dark:bg-[#08172C] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+                          ? 'bg-[#162844] dark:bg-[#C84B16] text-white shadow-sm'
+                          : 'bg-[#F5F1E8] dark:bg-[#0D1B2A] text-slate-700 dark:text-slate-300 hover:bg-[#EAE3D5] dark:hover:bg-slate-800'
                       }`}
                     >
                       {cat}

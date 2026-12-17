@@ -11,11 +11,13 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useShop } from '../context/useShop';
+import { getTranslations } from '../utils/i18n';
 import { getNotificationExpiry } from '../utils/shopStatus';
 
 export function NotificationCard({ item }) {
-  const { now } = useShop();
+  const { now, language } = useShop();
   const [showDocs, setShowDocs] = useState(false);
+  const t = getTranslations(language);
 
   const expiry = getNotificationExpiry(item.lastDate, now);
 
@@ -27,21 +29,21 @@ export function NotificationCard({ item }) {
         : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300';
 
   return (
-    <article className="bg-white dark:bg-[#0F2747] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-lg transition-all p-5 flex flex-col justify-between gap-4">
+    <article className="bg-white dark:bg-[#13243B] rounded-2xl border border-[#E5E0D5] dark:border-slate-700/80 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
       <div className="space-y-3">
         {/* Badges Row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF3EB] text-[#A93D10] dark:bg-[#C84B16]/20 dark:text-orange-300">
               {item.category}
             </span>
             {item.scope && (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#0B1F3A]/10 text-[#0B1F3A] dark:bg-white/10 dark:text-slate-200">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#162844]/10 text-[#162844] dark:bg-white/10 dark:text-slate-200">
                 {item.scope}
               </span>
             )}
             {item.isLatest && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300">
                 <Sparkles className="w-3 h-3" /> Latest Update
               </span>
             )}
@@ -53,16 +55,16 @@ export function NotificationCard({ item }) {
 
         {/* Title & Department */}
         <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+          <h3 className="text-lg font-bold text-[#162844] dark:text-white leading-snug">
             {item.postName}
           </h3>
-          <p className="text-sm font-medium text-orange-600 dark:text-orange-400 mt-0.5">
+          <p className="text-sm font-medium text-[#C84B16] dark:text-[#F07A47] mt-0.5">
             {item.departmentName}
           </p>
         </div>
 
         {/* Key Metadata Grid */}
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs bg-slate-50 dark:bg-[#08172C] p-3.5 rounded-xl border border-slate-100 dark:border-slate-800">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs bg-[#FAF8F4] dark:bg-[#0D1B2A] p-3.5 rounded-xl border border-[#E5E0D5] dark:border-slate-800">
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Total Vacancies</dt>
             <dd className="font-semibold text-slate-800 dark:text-slate-100">{item.vacancies}</dd>
@@ -105,7 +107,9 @@ export function NotificationCard({ item }) {
               onClick={() => setShowDocs((v) => !v)}
               className="w-full px-3.5 py-2 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
-              <span>Important Document Requirements ({item.requiredDocuments.length})</span>
+              <span>
+                {t.cards.requiredDocs} ({item.requiredDocuments.length})
+              </span>
               {showDocs ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
             {showDocs && (
@@ -129,36 +133,36 @@ export function NotificationCard({ item }) {
       </div>
 
       {/* Action Buttons */}
-      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+      <div className="pt-3 border-t border-[#EFECE4] dark:border-slate-800 flex flex-wrap items-center gap-2">
         <a
           href={item.officialWebsite}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-orange-500 transition"
+          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-[#D4CEC2] dark:border-slate-700 text-[#162844] dark:text-slate-200 hover:border-[#C84B16] transition"
         >
-          <Globe className="w-3.5 h-3.5" /> Official Site
+          <Globe className="w-3.5 h-3.5" /> {t.cards.officialSite}
         </a>
         <a
           href={item.notificationPdfLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-orange-500 transition"
+          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-[#D4CEC2] dark:border-slate-700 text-[#162844] dark:text-slate-200 hover:border-[#C84B16] transition"
         >
-          <FileDown className="w-3.5 h-3.5" /> Notice Link
+          <FileDown className="w-3.5 h-3.5" /> {t.cards.noticeLink}
         </a>
         <a
           href={item.applyLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white transition ml-auto"
+          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#C84B16] hover:bg-[#A93D10] text-white transition ml-auto"
         >
-          Apply Now <ExternalLink className="w-3.5 h-3.5" />
+          {t.cards.applyNow} <ExternalLink className="w-3.5 h-3.5" />
         </a>
         <Link
           to={`/send-documents?service=${encodeURIComponent(`Form Fill: ${item.postName}`)}`}
-          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[#0B1F3A] dark:bg-slate-700 hover:bg-slate-800 text-white transition"
+          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[#162844] dark:bg-slate-700 hover:bg-[#0F1C30] text-white transition"
         >
-          Apply via Shop
+          {t.cards.applyViaShop}
         </Link>
       </div>
     </article>
